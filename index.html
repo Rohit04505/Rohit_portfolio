@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohit Chavhan | AI & Data Science Portfolio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+         :root {
+            /* UI Palette */
+            --primary: #6366f1;
+            /* Indigo */
+            --secondary: #a855f7;
+            /* Purple */
+            --accent: #06b6d4;
+            /* Cyber Cyan - The "Different" Color */
+            --bg: #020617;
+            --card-bg: rgba(15, 23, 42, 0.75);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        /* --- INTERACTIVE NEURAL CANVAS --- */
+        
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%);
+        }
+        /* Cursor Prism Effect */
+        
+        #cursor-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%);
+            filter: blur(120px);
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+            transition: transform 0.1s ease-out;
+        }
+        /* Navbar */
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: 0.4s;
+        }
+        
+        nav.scrolled {
+            background: rgba(2, 6, 23, 0.9);
+            padding: 1rem 10%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        /* Sections */
+        
+        section {
+            padding: 100px 10%;
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 15px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+        
+        .hero-content p {
+            color: var(--text-dim);
+            font-size: 1.15rem;
+            margin-bottom: 30px;
+            max-width: 550px;
+        }
+        /* Social Handles */
+        
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-dim);
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        
+        .social-item i {
+            color: var(--accent);
+            font-size: 1.3rem;
+            width: 25px;
+        }
+        
+        .social-item:hover {
+            color: var(--text-main);
+            transform: translateX(10px);
+        }
+        
+        .blob-area {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .profile-blob {
+            width: 320px;
+            height: 320px;
+            background: var(--gradient);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 8s ease-in-out infinite;
+            overflow: hidden;
+            border: 6px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 50px rgba(99, 102, 241, 0.3);
+        }
+        
+        .profile-blob img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        @keyframes morph {
+            0%,
+            100% {
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            }
+            50% {
+                border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+            }
+        }
+        
+        .btn {
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+        
+        .btn-p {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .btn-s {
+            border: 2px solid var(--accent);
+            color: white;
+            margin-left: 15px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.2);
+        }
+        /* Section Titles */
+        
+        .title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 70px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 5px;
+        }
+        /* Vertical Skill Bars */
+        
+        .skills-container {
+            max-width: 800px;
+        }
+        
+        .skill-item {
+            margin-bottom: 25px;
+        }
+        
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .skill-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            width: 0;
+            transition: 2s cubic-bezier(0.1, 0.8, 0.2, 1);
+        }
+        /* Glass Cards for Projects */
+        
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: 0.4s;
+        }
+        
+        .glass-card:hover {
+            border-color: var(--accent);
+            transform: scale(1.01);
+        }
+        
+        .role-tag {
+            color: var(--accent);
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .p-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .p-list li {
+            color: var(--text-dim);
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .p-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        /* Educational Timeline */
+        
+        .edu-timeline {
+            border-left: 2px solid var(--accent);
+            margin-left: 20px;
+            padding-left: 30px;
+        }
+        
+        .edu-node {
+            position: relative;
+            margin-bottom: 40px;
+        }
+        
+        .edu-node::before {
+            content: '';
+            position: absolute;
+            left: -39px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            background: var(--bg);
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+        }
+        /* Certification Row Badges */
+        
+        .cert-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .cert-badge {
+            padding: 14px 24px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+        
+        .cert-badge:hover {
+            background: rgba(6, 182, 212, 0.1);
+            border-color: var(--accent);
+        }
+        
+        .cert-badge i {
+            color: var(--accent);
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                height: auto;
+                padding-top: 150px;
+            }
+            .hero-socials {
+                align-items: center;
+            }
+            .btn-s {
+                margin: 15px 0 0 0;
+            }
+            .cert-row {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- INTERACTIVE CANVAS BACKGROUND -->
+    <canvas id="bg-canvas"></canvas>
+    <div id="cursor-glow"></div>
+
+    <nav id="navbar">
+        <div class="logo">Rohit Chavhan</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#qualifications">Qualifications</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-right">
+            <p style="color:var(--accent); letter-spacing: 5px; font-weight: 800; font-size: 0.9rem;">AI & DATA SCIENCE</p>
+            <h1>Rohit Chavhan</h1>
+            <p>B.Tech Student & Frontend Developer. Building the bridge between complex data systems and interactive user interfaces.</p>
+
+            <div class="hero-socials">
+                <a href="https://github.com/Rohit04505" target="_blank" class="social-item"><i class="fab fa-github"></i> github.com/Rohit04505</a>
+                <a href="https://linkedin.com/in/rohit-chavhan-a4b9a6290" target="_blank" class="social-item"><i class="fab fa-linkedin"></i> linkedin.com/in/rohit-chavhan</a>
+                <a href="mailto:mrrohitchavhan@gmail.com" class="social-item"><i class="fas fa-envelope"></i> mrrohitchavhan@gmail.com</a>
+            </div>
+
+            <div style="margin-top: 25px;">
+                <a href="#projects" class="btn btn-p">View Projects</a>
+                <a href="resume.pdf" class="btn btn-s">Download CV</a>
+            </div>
+        </div>
+        <div class="blob-area" data-aos="zoom-in">
+            <div class="profile-blob">
+                <img src="profile.jpg" alt="Rohit Chavhan">
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2 class="title" data-aos="fade-up">About Me</h2>
+        <div class="glass-card" data-aos="fade-up">
+            <p style="font-size: 1.2rem; color: var(--text-dim); line-height: 1.8;">
+                I am a dedicated <strong>AI & Data Science</strong> student at P. R. Pote Patil College of Engineering, Amravati. My focus is on creating data-driven frontend experiences. I believe in the power of Artificial Intelligence to simplify human
+                tasks, and I use my <strong>Frontend Engineering</strong> skills to make those solutions accessible and beautiful.
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <h2 class="title" data-aos="fade-up">Technical Skillset</h2>
+        <div class="skills-container">
+            <div class="skill-item" data-aos="fade-up">
+                <div class="skill-info"><span>Frontend (React, JS, CSS, HTML)</span><span>90%</span></div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="90%"></div>
+                </div>
+            </div>
+            <div class="skill-item" data-aos="fade-up">
+                <div class="skill-info"><span>Python (Automation & AI)</span><span>70%</span></div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="70%"></div>
+                </div>
+            </div>
+            <div class="skill-item" data-aos="fade-up">
+                <div class="skill-info"><span>Data Analysis (Pandas, NumPy)</span><span>75%</span></div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="75%"></div>
+                </div>
+            </div>
+            <div class="skill-item" data-aos="fade-up">
+                <div class="skill-info"><span>Databases (SQL, MongoDB)</span><span>60%</span></div>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="60%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <h2 class="title" data-aos="fade-up">Projects</h2>
+
+        <div class="glass-card" data-aos="fade-up">
+            <span class="role-tag">Frontend Developer</span>
+            <h3>Civi_Fix – Civic Management System</h3>
+            <p>A National Level Hackathon winning project that streamlines the reporting and tracking of civic issues.</p>
+            <ul class="p-list">
+                <li>Developed a high-fidelity User Dashboard using React.js.</li>
+                <li>Created real-time tracking systems for citizen-government communication.</li>
+                <li>Won 1st Place in National Level competition for innovation and UI.</li>
+            </ul>
+        </div>
+
+        <div class="glass-card" data-aos="fade-up">
+            <span class="role-tag">UI/UX & Frontend Developer</span>
+            <h3>Interactive AI Timeline</h3>
+            <p>A web platform providing an immersive chronological tour of Artificial Intelligence evolution.</p>
+            <ul class="p-list">
+                <li>Engineered custom interactive elements using JavaScript and CSS Animations.</li>
+                <li>Focus on high-performance data visualization and responsive storytelling.</li>
+                <li>Built a modular asset loader for seamless user experiences.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Qualifications -->
+    <section id="qualifications">
+        <h2 class="title" data-aos="fade-up">Qualifications</h2>
+        <div class="edu-timeline">
+            <div class="edu-node" data-aos="fade-left">
+                <span style="color:var(--accent); font-weight:800; font-size: 0.9rem;">2023 — 2027</span>
+                <h4>B.Tech AI & Data Science</h4>
+                <p>P. R. Pote Patil College of Engineering, Amravati</p>
+                <p style="color:var(--accent); font-weight:bold; margin-top:5px;">CGPA: 7.05</p>
+            </div>
+            <div class="edu-node" data-aos="fade-left" data-aos-delay="100">
+                <span style="color:var(--accent); font-weight:800; font-size: 0.9rem;">2021 — 2023</span>
+                <h4>Higher Secondary Certificate (12th)</h4>
+                <p>Ramdas Athavale Junior College, Maharashtra</p>
+            </div>
+            <div class="edu-node" data-aos="fade-left" data-aos-delay="200">
+                <span style="color:var(--accent); font-weight:800; font-size: 0.9rem;">Graduated 2021</span>
+                <h4>Secondary School Certificate (10th)</h4>
+                <p>Shri Shivaji High School, Maharashtra</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 50px; margin-bottom: 25px;" data-aos="fade-up">Certifications</h3>
+        <div class="cert-row" data-aos="fade-up">
+            <div class="cert-badge"><i class="fas fa-medal"></i> TCS iON Young Professional</div>
+            <div class="cert-badge"><i class="fas fa-chart-pie"></i> Intro to Data Analytics</div>
+            <div class="cert-badge"><i class="fab fa-python"></i> EduSkills Python Full Stack</div>
+        </div>
+        <div class="cert-row" data-aos="fade-up" data-aos-delay="100">
+            <div class="cert-badge"><i class="fas fa-database"></i> Altair Data Science</div>
+            <div class="cert-badge"><i class="fas fa-link"></i> Zscaler Networking</div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 60px; color: var(--text-dim); border-top: 1px solid rgba(255,255,255,0.05);">
+        <p>© 2024 Rohit Chavhan. Built with ❤️ and Quantum Logic.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Navbar Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            window.scrollY > 50 ? nav.classList.add('scrolled') : nav.classList.remove('scrolled');
+        });
+
+        // Skill Progress
+        const skillBars = document.querySelectorAll('.skill-progress');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.width = entry.target.getAttribute('data-width');
+                }
+            });
+        }, {
+            threshold: 0.5
+        });
+        skillBars.forEach(bar => observer.observe(bar));
+
+        // Cursor Prism Glow
+        const cursorGlow = document.getElementById('cursor-glow');
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.transform = `translate(${e.clientX - 300}px, ${e.clientY - 300}px)`;
+        });
+
+        /* --- NEURAL NETWORK CANVAS (TEAL THEME) --- */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = {
+            x: null,
+            y: null,
+            radius: 180
+        };
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.6 - 0.3;
+                this.speedY = Math.random() * 0.6 - 0.3;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width) this.x = 0;
+                else if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                else if (this.y < 0) this.y = canvas.height;
+
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < mouse.radius) {
+                    if (mouse.x < this.x && this.x < canvas.width - 10) this.x += 1;
+                    if (mouse.x > this.x && this.x > 10) this.x -= 1;
+                    if (mouse.y < this.y && this.y < canvas.height - 10) this.y += 1;
+                    if (mouse.y > this.y && this.y > 10) this.y -= 1;
+                }
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(6, 182, 212, 0.4)'; // Teal Particles
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function handleParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i; j < particles.length; j++) {
+                    let dx = particles[i].x - particles[j].x;
+                    let dy = particles[i].y - particles[j].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 110) {
+                        ctx.strokeStyle = `rgba(6, 182, 212, ${1 - distance/110})`; // Teal Lines
+                        ctx.lineWidth = 0.6;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function createParticles() {
+            particles = [];
+            let density = (canvas.width * canvas.height) / 8500;
+            for (let i = 0; i < density; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            handleParticles();
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+        window.addEventListener('resize', () => {
+            initCanvas();
+            createParticles();
+        });
+
+        initCanvas();
+        createParticles();
+        animate();
+    </script>
+</body>
+
+</html>
